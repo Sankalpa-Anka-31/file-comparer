@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Comparator</title>
+
+    <script>
+        function addInput(sectionId, inputName, acceptType) {
+            let div = document.getElementById(sectionId);
+
+            let input = document.createElement("input");
+            input.type = "file";
+            input.name = inputName;
+            input.accept = acceptType;
+
+            div.appendChild(document.createElement("br"));
+            div.appendChild(input);
+        }
+    </script>
+</head>
+
+<body>
+
+<h2>📊 SEBA vs TSS File Comparator</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+<hr>
+
+<!-- SEBA -->
+<h3>📤 SEBA (TXT Files)</h3>
+
+<div id="seba_section">
+    <input type="file" name="seba_files" multiple accept=".txt">
+</div>
+
+<br>
+<button type="button" onclick="addInput('seba_section','seba_files','.txt')">
+    ➕ Add more SEBA files
+</button>
+
+<hr>
+
+<!-- TSS -->
+<h3>📤 TSS (CSV Files)</h3>
+
+<div id="tss_section">
+    <input type="file" name="tss_files" multiple accept=".csv">
+</div>
+
+<br>
+<button type="button" onclick="addInput('tss_section','tss_files','.csv')">
+    ➕ Add more TSS files
+</button>
+
+<hr>
+
+<!-- ZIP MODE -->
+<h3>📦 Bulk ZIP Mode</h3>
+
+<input type="file" name="zip_file" accept=".zip">
+
+<hr>
+
+<button type="submit" name="mode" value="manual">🚀 PROCESS FILES</button>
+
+</form>
+
+<hr>
+
+{% if files and files|length > 0 %}
+
+<h3>📥 OUTPUT FILES</h3>
+
+<ul>
+{% for f in files %}
+    <li>
+        {{ f }} →
+        <a href="/download/{{ f }}">Download</a>
+    </li>
+{% endfor %}
+</ul>
+
+<br>
+
+<a href="/download-zip">
+    <button>⬇ DOWNLOAD ALL ZIP</button>
+</a>
+
+{% endif %}
+
+</body>
+</html>
